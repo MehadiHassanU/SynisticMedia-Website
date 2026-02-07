@@ -1,0 +1,190 @@
+/* Swiss Style Home Refactor */
+.hero-section {
+    padding: 8rem 0;
+    text-align: left;
+    /* Swiss style favors left align */
+    border-bottom: 1px solid var(--color-border);
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--spacing-base);
+    max-width: none;
+    /* Let grid control width */
+}
+
+/* Hero text spans first 8 columns */
+.hero-text-wrapper {
+    grid-column: 1 / 9;
+}
+
+.hero-content h1 {
+    font-size: 5rem;
+    /* Massive typography */
+    line-height: 0.9;
+    margin-bottom: 2rem;
+    color: var(--color-white);
+    letter-spacing: -2px;
+    text-transform: uppercase;
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    color: var(--color-text-muted);
+    margin-bottom: 3rem;
+    max-width: 80%;
+    margin-left: 0;
+    line-height: 1.4;
+}
+
+.hero-cta-group {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-start;
+    /* Left align buttons */
+}
+
+.bg-white {
+    background-color: var(--color-bg);
+}
+
+.section {
+    padding: 6rem 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.value-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    /* 3 Column strict grid */
+    gap: 0;
+    /* No gap, use borders */
+    border-top: 1px solid var(--color-border);
+    border-left: 1px solid var(--color-border);
+}
+
+.value-card {
+    padding: 3rem;
+    background-color: transparent;
+    /* No card bg */
+    border-radius: 0;
+    border-right: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    transition: background-color 0.2s;
+    height: 100%;
+}
+
+.value-card:hover {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.value-card:hover h3,
+.value-card:hover p,
+.value-card:hover .icon-wrapper {
+    color: var(--color-white);
+}
+
+.value-card:hover .icon-wrapper svg {
+    color: var(--color-white);
+}
+
+.icon-wrapper {
+    margin-bottom: 2rem;
+    display: inline-flex;
+    padding: 0;
+    background-color: transparent;
+    border-radius: 0;
+    color: var(--color-primary);
+}
+
+/* Icon size bump */
+.icon-wrapper svg {
+    width: 48px;
+    height: 48px;
+}
+
+.value-card h3 {
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+}
+
+.value-card p {
+    color: var(--color-text-muted);
+    font-size: 1rem;
+}
+
+.cta-strip {
+    background-color: var(--color-primary);
+    /* Bold Swiss Blue */
+    color: var(--color-white);
+    text-align: left;
+    padding: 6rem 0;
+}
+
+.cta-strip .container {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--spacing-base);
+    align-items: center;
+}
+
+.cta-content-wrapper {
+    grid-column: 1 / 9;
+}
+
+.cta-button-wrapper {
+    grid-column: 9 / 13;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.cta-strip h2 {
+    margin-bottom: 0;
+    /* Button is side-by-side */
+    font-size: 3rem;
+    color: var(--color-white);
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.btn-lg {
+    font-size: 1.2rem;
+    padding: 1.5rem 3rem;
+    background-color: var(--color-bg);
+    /* Inverted for contrast */
+    color: var(--color-white);
+    border: 1px solid transparent;
+}
+
+.btn-lg:hover {
+    background-color: var(--color-white);
+    color: var(--color-bg);
+}
+
+@media (max-width: 900px) {
+    .hero-text-wrapper {
+        grid-column: 1 / -1;
+    }
+
+    .hero-content h1 {
+        font-size: 3rem;
+    }
+
+    .value-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cta-strip .container {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2rem;
+    }
+
+    .cta-button-wrapper {
+        justify-content: flex-start;
+    }
+}

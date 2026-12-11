@@ -1,13 +1,33 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-motion="full">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>synistic-media</title>
+    <!-- Title/meta/OG are rendered per-route by React 19 head hoisting
+         (src/components/Seo.tsx) and baked into static HTML by
+         scripts/prerender.mjs. Static copies here would duplicate them. -->
+    <meta name="theme-color" content="#050505" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/archivo-latin.woff2"
+      crossorigin="anonymous"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <noscript>
+      <div style="padding: 2rem; font-family: sans-serif; color: #fff; background: #050505">
+        <h1>Synistic Media</h1>
+        <p>
+          We help daycare centers grow enrollment through Facebook &amp; Instagram advertising.
+          Please enable JavaScript to use this site, or email info@synisticmedia.com.
+        </p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -1,0 +1,29 @@
+.notfound {
+  padding-block: clamp(80px, 14vh, 160px);
+  overflow: hidden;
+}
+.notfound-code {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(7rem, 24vw, 22rem);
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--blue);
+  margin-bottom: var(--space-7);
+  user-select: none;
+}
+.notfound h1 {
+  font-size: clamp(2rem, 5vw, 4rem);
+  margin-bottom: var(--space-5);
+}
+.notfound p {
+  color: var(--muted-strong);
+  font-size: var(--fs-lead);
+  margin-bottom: var(--space-8);
+}
+.notfound-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}

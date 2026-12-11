@@ -1,0 +1,24 @@
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--gutter);
+  align-items: start;
+}
+.faq-side {
+  grid-column: 1 / 5;
+  position: sticky;
+  top: 120px;
+}
+.faq-main {
+  grid-column: 5 / 13;
+}
+
+@media (max-width: 900px) {
+  .faq-side,
+  .faq-main {
+    grid-column: 1 / -1;
+  }
+  .faq-side {
+    position: static;
+  }
+}

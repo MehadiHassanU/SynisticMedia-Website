@@ -1,0 +1,241 @@
+/* Motion primitives: reveals, split lines, marquee, page enter.
+   Reduced-motion mode neutralizes every transform/animation here while
+   keeping content fully visible (M1–M16 parity requirement). */
+
+/* --- Reveal on scroll (IntersectionObserver adds .is-in) --- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity var(--dur-4) var(--ease-out),
+    transform var(--dur-4) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+.reveal--mask {
+  transform: none;
+  clip-path: inset(0 0 100% 0);
+  transition:
+    opacity var(--dur-4) var(--ease-out),
+    clip-path 1100ms var(--ease-inout);
+}
+.reveal--mask.is-in {
+  clip-path: inset(0 0 0% 0);
+}
+
+/* --- Split-word masked lines --- */
+.w-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+  /* Word gap lives in margin: trailing-whitespace text nodes collapse. */
+  margin-right: 0.26em;
+}
+.w-inner {
+  display: inline-block;
+  transform: translateY(115%);
+  transition: transform 950ms var(--ease-out);
+  transition-delay: var(--word-delay, 0ms);
+  will-change: transform;
+}
+.is-in .w-inner,
+.w-inner.is-in {
+  transform: translateY(0);
+}
+
+/* --- Marquee (M10/M15) --- */
+.marquee {
+  overflow: hidden;
+  display: flex;
+  user-select: none;
+}
+.marquee-track {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-8);
+  padding-right: var(--space-8);
+  animation: marquee-scroll 32s linear infinite;
+  will-change: transform;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* --- Page enter (M14 fallback) --- */
+/* No fill-mode: a retained animation transform (even identity) on this
+   ancestor becomes the containing block for fixed descendants and breaks
+   GSAP pinning inside pages (Process). */
+.page-enter {
+  animation: page-enter 220ms var(--ease-out) backwards;
+}
+
+/* Opacity only: a transform on this ancestor would become the containing
+   block for fixed descendants (GSAP pin) during fast navigations. */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* --- Pulsing affordances --- */
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blue);
+  animation: pulse-dot 2s var(--ease-inout) infinite;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--blue) 45%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 9px transparent;
+  }
+}
+
+.scroll-cue-line {
+  width: 1px;
+  height: 56px;
+  background: var(--line-strong);
+  position: relative;
+  overflow: hidden;
+}
+.scroll-cue-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--blue);
+  transform-origin: top;
+  animation: cue-drop 2s var(--ease-inout) infinite;
+}
+
+@keyframes cue-drop {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+/* --- Film grain (static, GPU-cheap) --- */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* --- Custom cursor (M4, pointer:fine only — rendered conditionally) --- */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 3000;
+  pointer-events: none;
+  border-radius: 50%;
+  mix-blend-mode: difference;
+}
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--paper);
+}
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    width var(--dur-2) var(--ease-out),
+    height var(--dur-2) var(--ease-out),
+    background-color var(--dur-2) var(--ease-out);
+}
+.cursor-ring[data-state="link"] {
+  width: 56px;
+  height: 56px;
+}
+.cursor-ring[data-state="media"] {
+  width: 76px;
+  height: 76px;
+  background: var(--paper);
+}
+.cursor-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-0);
+  opacity: 0;
+  transition: opacity var(--dur-1);
+}
+.cursor-ring[data-state="media"] .cursor-label {
+  opacity: 1;
+}
+
+/* --- Reduced motion: content identical, movement gone --- */
+html[data-motion="reduced"] .reveal,
+html[data-motion="reduced"] .w-inner {
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--dur-1);
+}
+html[data-motion="reduced"] .reveal--mask {
+  clip-path: none;
+  opacity: 1;
+}
+html[data-motion="reduced"] .marquee .marquee-track,
+html[data-motion="reduced"] .scroll-cue-line::after,
+html[data-motion="reduced"] .pulse-dot {
+  animation: none;
+}
+html[data-motion="reduced"] .page-enter {
+  animation-duration: 1ms;
+}
+html[data-motion="reduced"] .navbar {
+  transform: none !important;
+}
+html[data-motion="reduced"] .cursor-dot,
+html[data-motion="reduced"] .cursor-ring {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

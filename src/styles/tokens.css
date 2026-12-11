@@ -1,0 +1,75 @@
+/* Design tokens — the ONLY file allowed to contain hex colors.
+   Palette derived from the original Synistic identity:
+   electric blue #44B1F1 on near-black #050505, hairline #333. */
+:root {
+  /* Color */
+  --ink-0: #050505;
+  --ink-1: #0b0b0b;
+  --ink-2: #121212;
+  --ink-3: #1a1a1a;
+  --paper: #fff;
+  --muted: #9a9a9a;
+  --muted-strong: #bdbdbd;
+  --line: #333;
+  --line-strong: #4d4d4d;
+  --blue: #44b1f1;
+  --blue-hi: #6bc3f5;
+  --blue-lo: #1e8fd5;
+  --blue-08: color-mix(in srgb, var(--blue) 8%, transparent);
+  --blue-16: color-mix(in srgb, var(--blue) 16%, transparent);
+  --blue-32: color-mix(in srgb, var(--blue) 32%, transparent);
+  --error: #ff7a7a;
+  --focus: var(--blue);
+  --on-blue: #04222f;
+
+  /* Type (self-hosted variable fonts, see fontsource imports in main.tsx) */
+  --font-display: "Archivo Variable", "Archivo Fallback", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Archivo Variable", "Archivo Fallback", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+
+  /* Fluid type scale */
+  --fs-display: clamp(2.75rem, 12.5vw, 9rem);
+  --fs-h2: clamp(2.3rem, 5.4vw, 4.6rem);
+  --fs-h3: clamp(1.45rem, 2.4vw, 2.2rem);
+  --fs-lead: clamp(1.125rem, 1.7vw, 1.5rem);
+  --fs-body: clamp(1rem, 1.05vw + 0.55rem, 1.125rem);
+  --fs-label: 0.72rem;
+  --leading-display: 0.9;
+  --leading-body: 1.55;
+
+  /* Layout */
+  --container: 1440px;
+  --gutter: 24px;
+  --pad-x: clamp(20px, 4vw, 64px);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 80px;
+  --space-10: 96px;
+  --space-11: 112px;
+  --space-12: 128px;
+  --radius: 0;
+  --nav-h: 80px;
+  --nav-h-scrolled: 64px;
+
+  /* Motion */
+  --dur-1: 120ms;
+  --dur-2: 240ms;
+  --dur-3: 400ms;
+  --dur-4: 800ms;
+  --dur-5: 1200ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.85, 0, 0.15, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (max-width: 900px) {
+  :root {
+    --gutter: 16px;
+  }
+}

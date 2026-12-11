@@ -12,6 +12,16 @@ dist
 dist-ssr
 *.local
 
+# Environment — never commit secrets
+.env
+.env.*
+!.env.example
+
+# Test artifacts & agent scratch
+test-results/
+playwright-report/
+.superpowers/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

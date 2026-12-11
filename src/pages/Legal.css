@@ -1,0 +1,29 @@
+.legal-body {
+  max-width: 760px;
+}
+.legal-body h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  margin-block: var(--space-8) var(--space-4);
+}
+.legal-body p,
+.legal-body li {
+  color: var(--muted-strong);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin-bottom: var(--space-4);
+}
+.legal-body ul {
+  padding-left: var(--space-6);
+}
+.legal-body a {
+  color: var(--blue);
+  text-decoration: underline;
+}
+.legal-updated {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: var(--space-7);
+}

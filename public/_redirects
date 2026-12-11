@@ -1,0 +1,4 @@
+# Netlify / Cloudflare Pages SPA fallback.
+# Prerendered files (dist/<route>/index.html) are served first on both
+# hosts; this rule only catches everything else.
+/*    /index.html    200

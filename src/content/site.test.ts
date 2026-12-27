@@ -28,9 +28,16 @@ describe("site content integrity", () => {
     for (const f of site.faqs) expect(f.answer.length).toBeGreaterThan(40);
   });
 
-  it("exposes clickable contact channels (no placeholder phone)", () => {
-    expect(site.contact.email).toContain("@");
-    expect(site.contact.phoneHref).toMatch(/^\+?[\d-]+$/);
+  it("exposes clickable contact channels with the real values", () => {
+    expect(site.contact.email).toBe("inquiry.synistic@gmail.com");
+    expect(site.contact.phoneHref).toBe("+8801870200163");
+    expect(site.contact.phoneDisplay).toBe("+880 1870-200163");
     expect(site.contact.phoneDisplay).not.toContain("555");
+    expect(site.contact.addressDisplay).toBe("367, Khilgaon, Dhaka, Bangladesh");
+    expect(site.contact.streetAddress).toBe("367, Khilgaon");
+    expect(site.contact.addressLocality).toBe("Dhaka");
+    expect(site.contact.addressCountry).toBe("BD");
+    expect(site.contact.timezone).toBe("Asia/Dhaka");
+    expect(site.contact.hours).toContain("Dhaka time");
   });
 });

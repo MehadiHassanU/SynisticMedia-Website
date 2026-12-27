@@ -63,7 +63,23 @@ export default function Process({
           }
           steps.forEach((el, i) => {
             if (i === 0) return;
-            tl.to(el, { autoAlpha: 1, y: 0, duration: 0.6, ease: "power2.out" }, i - 0.4);
+            // Strictly sequential handoff (never overlapping): the outgoing
+            // step finishes fading out before the incoming one starts, so
+            // the stacked steps never render together. Each incoming step
+            // then holds fully visible until the next handoff; the last
+            // incoming tween ends at 3.26, well before the rail ends at 4.
+            const outStart = i - 0.55;
+            const outEnd = outStart + 0.35;
+            tl.to(
+              steps[i - 1],
+              { autoAlpha: 0, y: -24, duration: 0.35, ease: "power2.in" },
+              outStart,
+            );
+            tl.to(
+              el,
+              { autoAlpha: 1, y: 0, duration: 0.45, ease: "power2.out" },
+              outEnd + 0.01,
+            );
           });
           return () => {
             ScrollTrigger.getAll().forEach((t) => {

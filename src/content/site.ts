@@ -1,7 +1,8 @@
 /**
  * Single source of truth for all marketing copy.
- * TODO(owner): replace every field flagged `sample` and the contact/booking
+ * TODO(owner): replace every field flagged `sample` and the booking
  * details below with real business information — see CONTENT_TODO.md.
+ * Contact details in `contact` below are real, owner-supplied values.
  */
 export const site = {
   name: "Synistic Media",
@@ -298,13 +299,16 @@ export const site = {
     ],
   },
   contact: {
-    // TODO(owner): replace with the real phone number before launch.
-    email: "info@synisticmedia.com",
-    phoneDisplay: "+1 (332) 010-2030",
-    phoneHref: "+13320102030",
-    hours: "Mon–Fri · 9:00 AM–5:00 PM EST",
+    email: "inquiry.synistic@gmail.com",
+    phoneDisplay: "+880 1870-200163",
+    phoneHref: "+8801870200163",
+    hours: "Mon–Fri · 9:00 AM–5:00 PM Dhaka time",
+    addressDisplay: "367, Khilgaon, Dhaka, Bangladesh",
+    streetAddress: "367, Khilgaon",
+    addressLocality: "Dhaka",
+    addressCountry: "BD",
     responsePromise: "We reply within one business day — usually much faster.",
-    timezone: "America/New_York",
+    timezone: "Asia/Dhaka",
   },
   socials: [
     { label: "Instagram", href: "https://www.instagram.com/synisticmedia" },

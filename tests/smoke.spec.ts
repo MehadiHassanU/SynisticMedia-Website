@@ -64,6 +64,63 @@ async function scrollIntoPin(page: import("@playwright/test").Page) {
   });
 }
 
+test("pinned process shows exactly one step at a time (no overlap)", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await page.waitForSelector(".pin-spacer .process-pin", { timeout: 20000 });
+  await page.waitForTimeout(1200);
+  const base = await page.evaluate(() => {
+    const pin = document.querySelector(".process-pin") as HTMLElement;
+    const spacer = pin.parentElement as HTMLElement;
+    return spacer.getBoundingClientRect().top + window.scrollY;
+  });
+  // Sweep the whole pin range (pin starts at base - 18% of viewport height
+  // and scrolls += innerHeight * 2.4). Short settles suffice for the
+  // no-overlap invariant, which holds at any scrub position, even while
+  // Lenis/ScrollTrigger smoothing is lagging the target.
+  const samples = 36;
+  const startOffset = -120;
+  const endOffset = 1950;
+  const maxOpacity = [0, 0, 0, 0];
+  const violations: Array<string> = [];
+  for (let i = 0; i < samples; i++) {
+    const offset = Math.round(startOffset + ((endOffset - startOffset) * i) / (samples - 1));
+    const opacities = await page.evaluate(async (target: number) => {
+      window.scrollTo(0, target);
+      await new Promise((r) => setTimeout(r, 200));
+      return [...document.querySelectorAll(".process-step > div")].map((el) =>
+        Number(getComputedStyle(el).opacity),
+      );
+    }, base + offset);
+    expect(opacities).toHaveLength(4);
+    opacities.forEach((opacity, idx) => {
+      maxOpacity[idx] = Math.max(maxOpacity[idx], opacity);
+    });
+    if (opacities.filter((opacity) => opacity > 0.05).length > 1) {
+      violations.push(
+        `offset ${offset}: ${opacities.map((opacity) => opacity.toFixed(2)).join(", ")}`,
+      );
+    }
+  }
+  expect(violations).toEqual([]);
+  // Every step (including mid-pin step 2 and last step at pin end) must be
+  // seen fully visible at some point in the sweep.
+  maxOpacity.forEach((opacity, idx) => {
+    expect(opacity, `step ${idx + 1} max opacity ${opacity}`).toBeGreaterThan(0.9);
+  });
+  // Scrubbing back restores the earlier step alone.
+  const back = await page.evaluate(async (target: number) => {
+    window.scrollTo(0, target);
+    await new Promise((r) => setTimeout(r, 1800));
+    return [...document.querySelectorAll(".process-step > div")].map((el) =>
+      Number(getComputedStyle(el).opacity),
+    );
+  }, base + 500);
+  expect(back[1]).toBeGreaterThan(0.9);
+  expect(back[0]).toBeLessThan(0.1);
+  expect(back[3]).toBeLessThan(0.1);
+});
+
 test("unpins cleanly on resize to mobile while pinned", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");

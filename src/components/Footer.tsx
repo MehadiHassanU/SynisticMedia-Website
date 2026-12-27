@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Facebook, Instagram, Linkedin, Mail, Phone } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 import { site } from "../content/site";
 import { formatClock } from "../lib/format";
 import { useMotionMode } from "../lib/motion";
@@ -87,6 +87,14 @@ export default function Footer() {
             />
             {site.contact.phoneDisplay}
           </a>
+          <span className="footer-link">
+            <MapPin
+              size={15}
+              aria-hidden="true"
+              style={{ display: "inline", marginRight: 8, verticalAlign: "-2px" }}
+            />
+            {site.contact.addressDisplay}
+          </span>
           <p style={{ marginTop: "0.75rem" }}>{site.contact.hours}</p>
           <p style={{ marginTop: "0.5rem" }}>
             <Link to="/privacy" className="footer-link" style={{ display: "inline" }}>
@@ -106,11 +114,11 @@ export default function Footer() {
         </span>
         <span className="footer-clock">
           <span className="sr-only">
-            Local time {formatClock(now, site.contact.timezone)} Eastern
+            Local time {formatClock(now, site.contact.timezone)} Dhaka time
           </span>
           <span className="pulse-dot" aria-hidden="true" />
           <span className="mono" aria-hidden="true">
-            {formatClock(now, site.contact.timezone)} EST
+            {formatClock(now, site.contact.timezone)} GMT+6
           </span>
         </span>
         <button

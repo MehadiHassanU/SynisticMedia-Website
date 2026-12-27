@@ -5,8 +5,9 @@ required before paid traffic; the site degrades gracefully until then.
 
 ## 1. Business details (edit `src/content/site.ts`)
 
-- [ ] **Phone number** — currently a formatted placeholder (`+1 (332) 010-2030`).
-      Replace `contact.phoneDisplay` / `contact.phoneHref`.
+- [x] **Email, phone & address** — real owner-supplied values ship in
+      `contact` (`src/content/site.ts`): `inquiry.synistic@gmail.com`,
+      `+880 1870-200163`, 367, Khilgaon, Dhaka, Bangladesh.
 - [ ] **Booking link** — set `VITE_BOOKING_URL` (Calendly/Cal.com) in `.env`,
       or `booking.url` in `site.ts`. Until then the booking box offers
       email/phone instead.
@@ -50,7 +51,7 @@ required before paid traffic; the site degrades gracefully until then.
 
 - [ ] Privacy/Terms pages are production-shaped drafts for a US-facing
       service (CCPA-style rights, 24-month retention). Have counsel confirm
-      jurisdiction (the footer says "Synistic Media LTD." with EST hours),
+      jurisdiction (the footer says "Synistic Media LTD." with Dhaka hours),
       retention, and consent wording before launch.
 
 ## 6. Optional

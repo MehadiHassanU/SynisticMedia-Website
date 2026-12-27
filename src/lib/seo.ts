@@ -28,6 +28,12 @@ export function organizationJsonLd() {
     email: site.contact.email,
     telephone: site.contact.phoneHref,
     description: site.footer.blurb,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: site.contact.streetAddress,
+      addressLocality: site.contact.addressLocality,
+      addressCountry: site.contact.addressCountry,
+    },
     areaServed: "United States",
     founder: { "@type": "Person", name: site.founder.name },
     sameAs: site.socials.map((s) => s.href),

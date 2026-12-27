@@ -1,4 +1,4 @@
-import { Clock3, Mail, Phone } from "lucide-react";
+import { Clock3, Mail, MapPin, Phone } from "lucide-react";
 import { site } from "../content/site";
 import { breadcrumbJsonLd } from "../lib/seo";
 import Seo from "../components/Seo";
@@ -59,6 +59,14 @@ export default function Contact() {
                   <h3>Phone</h3>
                   <a href={`tel:${c.phoneHref}`}>{c.phoneDisplay}</a>
                   <p className="method-sub">Tap to call on mobile</p>
+                </div>
+              </div>
+
+              <div className="contact-method">
+                <MapPin className="contact-icon" size={30} aria-hidden="true" />
+                <div>
+                  <h3>Address</h3>
+                  <p>{c.addressDisplay}</p>
                 </div>
               </div>
 

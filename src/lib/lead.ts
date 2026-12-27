@@ -1,4 +1,5 @@
 import { env } from "./env";
+import { site } from "../content/site";
 import { isTooFast, leadSchema, type LeadPayload } from "./validation";
 
 export type SubmitResult =
@@ -9,8 +10,7 @@ export type SubmitResult =
       message: string;
     };
 
-const GENERIC =
-  "Something went wrong on our side. Please email us at info@synisticmedia.com and we will pick this up right away.";
+const GENERIC = `Something went wrong on our side. Please email us at ${site.contact.email} and we will pick this up right away.`;
 
 /**
  * Submits a lead to the Supabase Edge Function (see docs/lead-pipeline.md).
@@ -46,8 +46,7 @@ export async function submitLead(input: LeadPayload): Promise<SubmitResult> {
     return {
       ok: false,
       code: "unconfigured",
-      message:
-        "Our booking form is not connected yet. Please email info@synisticmedia.com or call us — we reply within one business day.",
+      message: `Our booking form is not connected yet. Please email ${site.contact.email} or call ${site.contact.phoneDisplay} — we reply within one business day.`,
     };
   }
 

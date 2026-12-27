@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { RouterProvider } from "react-router-dom";
+import "lenis/dist/lenis.css";
 import "./styles/tokens.css";
 import "./styles/base.css";
 import "./styles/motion.css";

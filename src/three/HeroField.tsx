@@ -88,6 +88,7 @@ export default function HeroField({ intensity = 1 }: { intensity?: number }) {
     const host = hostRef.current;
     if (!host) return;
     let disposed = false;
+    let tornDown = false;
     let cleanup: (() => void) | undefined;
 
     (async () => {
@@ -161,6 +162,7 @@ export default function HeroField({ intensity = 1 }: { intensity?: number }) {
       let visible = true;
       let frames = 0;
       let lastFpsCheck = performance.now();
+      let startedAt = performance.now();
       let lowStreak = 0;
 
       const renderFrame = (now: number) => {
@@ -174,7 +176,9 @@ export default function HeroField({ intensity = 1 }: { intensity?: number }) {
           const fps = (frames * 1000) / (now - lastFpsCheck);
           frames = 0;
           lastFpsCheck = now;
-          if (fps < 45 && now > 3000) {
+          // Ambient shader: 30 FPS still reads smooth (very slow uTime);
+          // only count windows well after mount so compile hitches don't trip it.
+          if (fps < 30 && now - startedAt > 2000) {
             lowStreak++;
             if (lowStreak >= 2) {
               const lower = nextLowerDpr(dpr);
@@ -183,8 +187,11 @@ export default function HeroField({ intensity = 1 }: { intensity?: number }) {
                 resize();
                 lowStreak = 0;
               } else {
+                // Tear down now: cleanup removes the canvas, otherwise React
+                // reuses this DOM node for the poster and the frozen,
+                // opaque canvas keeps covering the poster gradient.
                 setFailed(true);
-                stop();
+                cleanup?.();
                 return;
               }
             }
@@ -201,8 +208,10 @@ export default function HeroField({ intensity = 1 }: { intensity?: number }) {
       const start = () => {
         if (running || disposed) return;
         running = true;
+        startedAt = performance.now();
         lastFpsCheck = performance.now();
         frames = 0;
+        lowStreak = 0;
         raf = requestAnimationFrame(loop);
       };
       const stop = () => {
@@ -229,6 +238,8 @@ export default function HeroField({ intensity = 1 }: { intensity?: number }) {
       start();
 
       cleanup = () => {
+        if (tornDown) return;
+        tornDown = true;
         stop();
         io.disconnect();
         ro.disconnect();
@@ -237,6 +248,7 @@ export default function HeroField({ intensity = 1 }: { intensity?: number }) {
         mesh.geometry.dispose();
         material.dispose();
         renderer.dispose();
+        renderer.forceContextLoss?.();
         canvas.remove();
       };
     })();

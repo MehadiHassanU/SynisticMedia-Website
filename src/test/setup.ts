@@ -28,6 +28,7 @@ Object.defineProperty(window, "ResizeObserver", { writable: true, value: ResizeO
 
 Object.defineProperty(window, "IntersectionObserver", {
   writable: true,
+  configurable: true,
   value: class {
     observe() {}
     unobserve() {}

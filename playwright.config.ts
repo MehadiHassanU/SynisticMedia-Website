@@ -28,5 +28,12 @@ export default defineConfig({
     url: ORIGIN,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
+    // Deterministic env: e2e exercises the dev-simulated submit path, so a
+    // developer's real .env.local (Supabase endpoint) must not leak in.
+    env: {
+      VITE_SUPABASE_URL: "",
+      VITE_SUPABASE_ANON_KEY: "",
+      VITE_LEAD_ENDPOINT: "",
+    },
   },
 });

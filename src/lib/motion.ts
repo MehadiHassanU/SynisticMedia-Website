@@ -89,7 +89,7 @@ export function useInView<T extends HTMLElement>(threshold = 0.15) {
           io.disconnect();
         }
       },
-      { threshold, rootMargin: "0px 0px -8% 0px" },
+      { threshold, rootMargin: "0px 0px 12% 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -127,4 +127,23 @@ export function loadGsap(): Promise<GsapBundle> {
 
 export function refreshScrollTriggers() {
   cached?.ScrollTrigger.refresh();
+}
+
+/* Lenis instance registry: providers owns the instance (lazy, one rAF loop);
+   Navbar asks here to stop/start it for the mobile-menu scroll lock. */
+export interface LenisHandle {
+  stop: () => void;
+  start: () => void;
+}
+
+let lenisHandle: LenisHandle | null = null;
+
+export function registerLenis(handle: LenisHandle | null) {
+  lenisHandle = handle;
+}
+
+export function setScrollLocked(locked: boolean) {
+  if (!lenisHandle) return;
+  if (locked) lenisHandle.stop();
+  else lenisHandle.start();
 }

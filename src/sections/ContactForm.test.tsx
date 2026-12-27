@@ -1,7 +1,19 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+// Pin env off: a developer's real .env.local must not leak into unit tests
+// (a configured endpoint + no Turnstile key correctly blocks submit).
+beforeEach(() => {
+  vi.stubEnv("VITE_SUPABASE_URL", "");
+  vi.stubEnv("VITE_LEAD_ENDPOINT", "");
+  vi.stubEnv("VITE_TURNSTILE_SITE_KEY", "");
+});
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
 import { submitLead } from "../lib/lead";
 import ContactForm from "./ContactForm";
 

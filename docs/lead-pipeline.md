@@ -14,6 +14,11 @@ Browser form ──POST──▶ Supabase Edge Function `submit-lead` ──▶ 
 
 ## Deploy (one-time)
 
+> Shortcut (Windows): after `npx supabase login` once, run
+> `.\scripts\deploy-supabase.ps1` — it links the project from `.env.local`,
+> prompts for secrets, deploys the function, pushes the migration, and
+> verifies the function is live. Manual steps below remain the reference.
+
 1. **Database**: run `supabase/migrations/20261211_lead_pipeline.sql` in the
    Supabase SQL editor (or `supabase db push`). This drops the old public
    insert policy — do this _after_ the function is live, or the form breaks.

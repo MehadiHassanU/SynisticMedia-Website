@@ -32,6 +32,12 @@ html {
   scrollbar-gutter: stable;
 }
 
+/* Lenis drives scrolling itself; native smooth would double-smooth it.
+   !important: ScrollTrigger restores an inline scroll-behavior:smooth. */
+html.lenis {
+  scroll-behavior: auto !important;
+}
+
 html[data-motion="reduced"] {
   scroll-behavior: auto;
 }

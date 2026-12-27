@@ -3,7 +3,7 @@ import { Link, NavLink } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { site } from "../content/site";
 import { track } from "../lib/analytics";
-import { useMotionMode } from "../lib/motion";
+import { setScrollLocked, useMotionMode } from "../lib/motion";
 import { prefetchRoute } from "../lib/routes";
 import Button from "./Button";
 import Logo from "./Logo";
@@ -45,8 +45,10 @@ export default function Navbar() {
     if (open) {
       wasOpen.current = true;
       document.body.classList.add("menu-open");
+      setScrollLocked(true);
     } else {
       document.body.classList.remove("menu-open");
+      setScrollLocked(false);
       if (wasOpen.current) {
         wasOpen.current = false;
         // MobileMenu's inert cleanup is a passive effect and may not have

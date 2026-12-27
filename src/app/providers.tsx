@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { loadAnalytics } from "../lib/analytics";
-import { loadGsap, useMotionMode } from "../lib/motion";
+import { loadGsap, registerLenis, setScrollLocked, useMotionMode } from "../lib/motion";
 
 /**
  * Global motion wiring (plan §6): Lenis driven by the GSAP ticker so there
@@ -24,6 +24,9 @@ export default function MotionRuntime() {
       if (cancelled) return;
       const Lenis = lenisMod.default;
       const lenis = new Lenis({ autoRaf: false, lerp: 0.09, wheelMultiplier: 1 });
+      registerLenis(lenis);
+      // Menu may have opened before this lazy instance existed.
+      setScrollLocked(document.body.classList.contains("menu-open"));
       const onScroll = () => ScrollTrigger.update();
       lenis.on("scroll", onScroll);
       const tick = (time: number) => lenis.raf(time * 1000);
@@ -32,6 +35,7 @@ export default function MotionRuntime() {
       cleanup = () => {
         gsap.ticker.remove(tick);
         lenis.off("scroll", onScroll);
+        registerLenis(null);
         lenis.destroy();
       };
     })();
